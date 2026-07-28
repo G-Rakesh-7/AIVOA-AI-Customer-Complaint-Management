@@ -1,0 +1,64 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: #fafafa;
+  color: #1a1a1a;
+}
+
+.app-shell { display: flex; min-height: calc(100vh - 56px); }
+
+.form-column { flex: 1.4; padding: 32px 40px; border-right: 1px solid #e5e5e5; overflow-y: auto; }
+.copilot-column { flex: 1; display: flex; flex-direction: column; padding: 24px; background: #fff; }
+
+.section-label { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #888; margin: 24px 0 12px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+input, select, textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid #d0d0d0; border-radius: 6px;
+  font-family: inherit; font-size: 14px; background: #fff;
+}
+textarea { min-height: 70px; resize: vertical; }
+
+.status-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.status-badge.pending { background: #fff3cd; color: #8a6100; }
+.status-badge.ready { background: #d8f5df; color: #1a7a3a; }
+
+.card { margin-top: 16px; padding: 16px; border-radius: 8px; }
+.card.risk { background: #f4f3ff; border: 1px solid #ded9ff; }
+.card.summary { background: #eef8ff; border: 1px solid #cdeaff; }
+
+.commit-button {
+  width: 100%; margin-top: 20px; padding: 14px; background: #5b3df5; color: #fff;
+  border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.commit-button:disabled { background: #cfcaf5; cursor: not-allowed; }
+
+.chat-message { padding: 12px 14px; border-radius: 10px; margin-bottom: 12px; font-size: 14px; line-height: 1.4; max-width: 90%; }
+.chat-message.assistant { background: #f2f2f2; }
+.chat-message.user { background: #5b3df5; color: #fff; margin-left: auto; }
+
+.chat-input-row { display: flex; gap: 8px; margin-top: auto; }
+.chat-input-row input { flex: 1; }
+.chat-input-row button { padding: 0 16px; background: #5b3df5; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+
+.upload-drop {
+  border: 2px dashed #d0d0d0; border-radius: 8px; padding: 16px; text-align: center;
+  color: #888; font-size: 13px; margin-bottom: 12px; cursor: pointer;
+}
+.upload-drop.dragging { border-color: #5b3df5; color: #5b3df5; background: #f8f7ff; }
+
+.complaint-list-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+.complaint-list-table th, .complaint-list-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eee; font-size: 14px; }
+
+.navbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 40px; border-bottom: 1px solid #eee; height: 56px; }
+.navbar-brand { font-weight: 700; font-size: 16px; }
+.navbar-tabs { display: flex; gap: 12px; }
+.navbar-tabs button { background: none; border: none; font-size: 14px; cursor: pointer; padding: 6px 10px; border-radius: 6px; }
+.navbar-tabs button.active { background: #f2f0ff; color: #5b3df5; font-weight: 600; }
+
+.sidebar { width: 56px; border-right: 1px solid #eee; display: flex; flex-direction: column; align-items: center; padding-top: 16px; gap: 16px; color: #aaa; }
+
+.loader { display: inline-block; width: 16px; height: 16px; border: 2px solid #ddd; border-top-color: #5b3df5; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

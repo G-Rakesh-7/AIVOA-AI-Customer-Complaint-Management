@@ -1,0 +1,11 @@
+.env
+backend/.env
+**/.env
+!.env.example
+__pycache__/
+*.pyc
+venv/
+node_modules/
+dist/
+backend/app/uploads/*
+!backend/app/uploads/.gitkeep
